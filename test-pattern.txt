@@ -1,0 +1,4 @@
+// Basic drum pattern with kick and hihat
+"<bd hh> hh <~ hh> hh".sound()
+  .room(0.2)
+  .delay(0.1)

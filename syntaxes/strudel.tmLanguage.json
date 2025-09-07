@@ -1,0 +1,166 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Strudel",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#patterns"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#methods"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#keywords"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.strudel",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.pattern.strudel",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "include": "#pattern-content"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.strudel",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.strudel",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "pattern-content": {
+      "patterns": [
+        {
+          "name": "keyword.operator.pattern.strudel",
+          "match": "[<>~\\[\\]{}]"
+        },
+        {
+          "name": "constant.other.note.strudel",
+          "match": "\\b[a-g][b#]?[0-9]*\\b"
+        },
+        {
+          "name": "constant.other.drum.strudel",
+          "match": "\\b(bd|sd|hh|oh|cp|rs|lt|mt|ht|cr|ride|kick|snare|hihat|openhat|clap|rimshot|lowtom|midtom|hightom|crash)\\b"
+        },
+        {
+          "name": "constant.character.escape.strudel",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.strudel",
+      "match": "\\b[0-9]*\\.?[0-9]+([eE][-+]?[0-9]+)?\\b"
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.core.strudel",
+          "match": "\\b(stack|seq|cat|fastcat|slowcat|choose|wchoose|struct|euclidean?)\\b"
+        },
+        {
+          "name": "support.function.math.strudel",
+          "match": "\\b(sine|cosine|saw|square|tri|rand|perlin|irand)\\b"
+        },
+        {
+          "name": "support.function.transform.strudel",
+          "match": "\\b(sometimes|often|rarely|never|always|almostNever|almostAlways|someCycles|when)\\b"
+        }
+      ]
+    },
+    "methods": {
+      "patterns": [
+        {
+          "name": "support.function.method.audio.strudel",
+          "match": "\\.(sound|note|n|s|gain|pan|speed|begin|end|loop|cut|cutoff|resonance|lpf|hpf|bpf|vowel)\\b"
+        },
+        {
+          "name": "support.function.method.time.strudel",
+          "match": "\\.(fast|slow|early|late|hurry|linger|compress|stretch|timecat|timeCat)\\b"
+        },
+        {
+          "name": "support.function.method.effects.strudel",
+          "match": "\\.(room|size|delay|delaytime|delayfeedback|reverb|crush|distortion|shape|leslie|phaser|chorus|tremolo|attack|decay|sustain|release|adsr)\\b"
+        },
+        {
+          "name": "support.function.method.pattern.strudel",
+          "match": "\\.(rev|jux|superimpose|layer|add|sub|mul|div|mod|range|scale|fit|quantize|choose|wchoose|struct|mask|euclidean?)\\b"
+        },
+        {
+          "name": "support.function.method.other.strudel",
+          "match": "\\.(every|whenmod|off|ply|stut|chunk|weave|degradeBy|sometimesBy|smooth)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arithmetic.strudel",
+          "match": "[+\\-*/%]"
+        },
+        {
+          "name": "keyword.operator.comparison.strudel",
+          "match": "(==|!=|<=|>=|<|>)"
+        },
+        {
+          "name": "keyword.operator.logical.strudel",
+          "match": "(&&|\\|\\||!)"
+        },
+        {
+          "name": "keyword.operator.assignment.strudel",
+          "match": "="
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.strudel",
+          "match": "\\b(if|else|for|while|do|break|continue|return|function|const|let|var)\\b"
+        },
+        {
+          "name": "constant.language.strudel",
+          "match": "\\b(true|false|null|undefined)\\b"
+        },
+        {
+          "name": "keyword.operator.arrow.strudel",
+          "match": "=>"
+        }
+      ]
+    }
+  },
+  "scopeName": "source.strudel"
+}
